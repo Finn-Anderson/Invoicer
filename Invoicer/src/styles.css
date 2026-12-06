@@ -29,18 +29,29 @@ nav {
 	display: flex;
 }
 
-nav a img {
-	width: 32px;
-	height: 32px;
-	filter: opacity(0.5) drop-shadow(0 0 0 #000) drop-shadow(0 0 0 #000) drop-shadow(0 0 0 #000);
+nav div a {
+	width: 36px;
+	height: 36px;
+	background-color: #0f0f0f;
 	transition: 0.4s;
 }
-
-nav a:hover img {
-	filter: opacity(0.5) drop-shadow(0 0 0 #5C5CD5) drop-shadow(0 0 0 #5C5CD5) drop-shadow(0 0 0 #5C5CD5) drop-shadow(0 0 2em #5C5CD5);
+nav div a {
+	margin: 0px;
+	padding: 0px;
+}
+nav div a#settings {
+	mask: url(assets/settings.png) no-repeat center / contain;
+	-webkit-mask: url(assets/settings.png) no-repeat center / contain;
+}
+nav div a#home {
+	mask: url(assets/invoicer.png) no-repeat center / contain;
+	-webkit-mask: url(assets/invoicer.png) no-repeat center / contain;
+}
+nav div:has(a:hover) {
+	filter: drop-shadow(0px 0px 16px #5C5CD5);
 }
 
-nav #settings {
+nav div:has(#settings) {
 	margin-left: auto;
 }
 
@@ -519,16 +530,12 @@ iframe.print {
 		background-color: #3f3f3f;
 	}
 
-	#filter {
+	#filter, nav div a {
 		background-color: #f6f6f6;
 	}
 
 	#popupdata, .dropdown, #tableControls .tableNavPopup {
 		background-color: #2f2f2f;
-	}
-
-	nav a img {
-		filter: none;
 	}
 
 	select, input, button, div a {
