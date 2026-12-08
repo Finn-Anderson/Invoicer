@@ -1,6 +1,7 @@
 import { loadDB, dbTableHeaders } from "./includes/db.js";
 import { display, read } from "./includes/file.js";
 import { displayMenu } from "./popup.js";
+const { confirm, message } = window.__TAURI__.dialog
 
 const table = document.getElementById("table");
 const popup = document.getElementById("popupfilter").querySelector(".tableDataContainer");
@@ -123,6 +124,9 @@ async function displayTable(name, conditions, having) {
 					bShowTotals = true;
 				}
 				else {
+					if (h.toLowerCase().includes("charity"))
+						input.type = "checkbox";
+
 					popup.appendChild(p);
 					popup.appendChild(input);
 				}
@@ -305,6 +309,10 @@ async function displayTable(name, conditions, having) {
 					value = bPaid ? "&#10004" : bPartial ? "&#x25d4" : "&#10006";
 					td.classList.add(bPaid ? "success" : bPartial ? "inconclusive" : "failure");
 				}
+				else if (key == "charity") {
+					td.classList.add(value == true ? "success" : "failure");
+					value = value == true ? "&#10004" : "&#10006";
+				}
 				
 				td.dataset.name = key;
 				td.innerHTML = value;
@@ -338,18 +346,18 @@ async function displayTable(name, conditions, having) {
 }
 
 async function deleteRow(table, row) {
-	if (!confirm("Are you sure you want to delete this row?"))
+	if (!await confirm("Are you sure you want to delete this row?", {title: "Delete Row", kind: "warning"}))
 		return;
 
-	let id = "";
+	let id = ``;
 	if (table == "Advertisers")
-		id = "id = " + row.children[0].innerHTML;
+		id = `id = '${row.children[0].innerHTML}'`;
 	else if (table == "Invoices")
-		id = "invoiceNo = " + row.children[0].innerHTML;
+		id = `invoiceNo = '${row.children[1].innerHTML}'`;
 	else if (table == "Payments") {
 		const values = row.children[2].innerHTML.split("/");
 		const date = values[2] + "-" + values[1] + "-" + values[0];
-		id = "invoiceNo = " + row.children[0].innerHTML + " AND date = '" + date + "'";
+		id = `invoiceNo = '${row.children[0].innerHTML}' AND date = '${date}'`;
 	}
 
 	if (id == "")
@@ -360,7 +368,7 @@ async function deleteRow(table, row) {
 		await db.execute("DELETE FROM " + table + " WHERE " + id);
 		window.location.reload();
 	} catch(error) {
-		alert("Row is referenced in another table. Please remove the entries in the other table(s) before deleting this one.");
+		message("Row is referenced in another table. Please remove the entries in the other table(s) before deleting this one.", {title: "Error", kind: "error"});
 	}
 }
 
@@ -381,7 +389,12 @@ async function editRow(table, row) {
 			const values = td.innerHTML.split("/");
 			value = values[2] + "-" + values[1] + "-" + values[0];
 		}
-		input.value = value;
+
+		if (input.type == "checkbox") {
+			input.checked = (value == "\u2714");
+		}
+		else
+			input.value = value;
 	}
 }
 
@@ -543,6 +556,25 @@ document.querySelectorAll(".tableNavBtn").forEach(element => {
 		}
 	}
 });
+
+document.getElementById("addBtn").onclick = () => {
+	const popups = document.querySelectorAll(".tableNavPopup");
+
+	for (const popup of popups) {
+		const btn = popup.parentElement.querySelector(".tableNavBtn");
+		const bContainsPresetBtn = popup.previousElementSibling.classList.contains("presetBtn");
+
+		if (btn.classList.contains("active")) {
+			btn.classList.remove("active");
+			popup.classList.remove("show");
+
+			if (!bContainsPresetBtn)
+				popup.classList.add("hide");
+		}
+		else if (bContainsPresetBtn)
+			popup.classList.remove("hide");
+	}
+};
 
 document.querySelectorAll(".close").forEach(element => {
 	element.onclick = () => {

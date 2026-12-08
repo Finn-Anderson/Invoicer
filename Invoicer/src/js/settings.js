@@ -141,8 +141,8 @@ async function save() {
 				autoincrement = "SERIAL";
 			
 			await db.execute("CREATE TABLE IF NOT EXISTS Advertisers (id INTEGER PRIMARY KEY " + autoincrement + ", name VARCHAR(160) NOT NULL, UNIQUE(name))");
-			await db.execute("CREATE TABLE IF NOT EXISTS Invoices (invoiceNo INTEGER PRIMARY KEY, advertiserID INTEGER NOT NULL, amount REAL NOT NULL, vat REAL NOT NULL, date DATE NOT NULL, dueDate DATE NOT NULL, FOREIGN KEY (advertiserID) REFERENCES Advertisers(id) ON UPDATE CASCADE)");
-			await db.execute("CREATE TABLE IF NOT EXISTS Payments (invoiceNo INTEGER, amount REAL NOT NULL, date DATE NOT NULL, PRIMARY KEY (invoiceNo, date), FOREIGN KEY (invoiceNo) REFERENCES Invoices(invoiceNo) ON UPDATE CASCADE)");
+			await db.execute("CREATE TABLE IF NOT EXISTS Invoices (invoiceNo VARCHAR(32) PRIMARY KEY, advertiserID INTEGER NOT NULL, amount REAL NOT NULL, vat REAL NOT NULL, date DATE NOT NULL, dueDate DATE NOT NULL, charity BOOLEAN NOT NULL, FOREIGN KEY (advertiserID) REFERENCES Advertisers(id) ON UPDATE CASCADE)");
+			await db.execute("CREATE TABLE IF NOT EXISTS Payments (invoiceNo VARCHAR(32), amount REAL NOT NULL, date DATE NOT NULL, PRIMARY KEY (invoiceNo, date), FOREIGN KEY (invoiceNo) REFERENCES Invoices(invoiceNo) ON UPDATE CASCADE)");
 
 			message.classList.add("success");
 			message.innerHTML = "Saved";

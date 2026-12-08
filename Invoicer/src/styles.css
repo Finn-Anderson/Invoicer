@@ -79,9 +79,10 @@ h2 {
 	justify-self: center;
 }
 
-form p, #displayDiv p, .tableNavPopup p {
-	margin: 12px 0px 2px 2px;
+form p, #popupdata label, #displayDiv p, .tableNavPopup p {
+	display: block;
 	text-align: left;
+	margin: 12px 0px 2px 2px;
 }
 
 #displayDiv select {
@@ -90,7 +91,7 @@ form p, #displayDiv p, .tableNavPopup p {
 
 select, input, button, div a {
 	display: block;
-	font-size: 1em;
+	font-size: 16px;
 	font-weight: 500;
 	font-family: inherit;
 	color: #0f0f0f;
@@ -104,11 +105,11 @@ select, input, button, div a {
 
 input, button, div a {
 	width: 240px;
-	padding: 0.6em 1.2em;
+	padding: 9.6px 19.2px;
 }
 form input {
 	min-width: 240px;
-    width: calc(100% - 2.4em);
+    width: calc(100% - 38.4px);
 }
 
 select:hover, input:hover, button:hover, button.active, div a:hover {
@@ -163,7 +164,7 @@ select, input, button {
 }
 
 select {
-	padding: 0.3em 0.6em;
+	padding: 4.8px 9.6px;
 	margin-top: 8px;
 }
 
@@ -217,24 +218,24 @@ select {
 	align-items: center;
 	animation: hide 0s forwards;
 }
-
 #popupdata, .tableNavPopup, .dropdown {
 	position: relative;
 	color: #0f0f0f;
-	background-color: #d6d6d6;
-	padding: 1em;
+	background-color: #e6e6e6;
+	padding: 16px;
 	border-radius: 8px;
 	filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.2));
 }
-
 #popupdata h2, .tableNavPopup h2 {
 	margin-top: 0px;
 	margin-bottom: 24px;
 }
-
 #popupdata > div {
 	position: relative;
 	height: 37.19px;
+}
+#popupdata input[type="checkbox"] {
+	min-width: auto;
 }
 .dropdown {
 	position: absolute;
@@ -318,7 +319,7 @@ table tr:first-child th:last-child {
 
 table td, table th {
 	text-align: center;
-	padding: 2px 1em;
+	padding: 2px 16px;
 }
 table td.success, table td.inconclusive, table td.failure {
 	font-weight: bold;
@@ -368,6 +369,9 @@ table td.tdCurrency {
 	top: 100%;
 	right: 100%;
 	animation: hide 0s forwards;
+}
+.tableDataContainer {
+	padding-bottom: 1px;
 }
 #tableControls .tableNavPopup .tableDataContainer {
 	justify-content: left;

@@ -117,6 +117,16 @@ export async function displayMenu(row = null) {
 		iduedate.type = "date";
 		iduedate.required = true;
 		popupdata.appendChild(iduedate);
+
+		const icheckbox = document.createElement("input");
+		icheckbox.type = "checkbox";
+		icheckbox.id = "charity";
+		icheckbox.name = "charity";
+		const lcheckbox = document.createElement("label");
+		lcheckbox.setAttribute("for", "charity");
+		lcheckbox.innerHTML = "Charity";
+		popupdata.appendChild(lcheckbox);
+		popupdata.appendChild(icheckbox);
 	}
 	else if (page == "payment") {
 		const pinvoiceno = document.createElement("p");
@@ -227,21 +237,25 @@ async function submitPopupData(event) {
 					if (result.length == 0) throw "empty";
 
 					if (rowToEdit == null) {
-						let list = setupValuesList(6);
+						let list = setupValuesList(7);
 
-						await db.execute("INSERT INTO Invoices (invoiceNo, advertiserID, amount, vat, date, dueDate) VALUES " + list,
-							[inputs[1].value, result[0].id, inputs[2].value, inputs[3].value, inputs[4].value, inputs[5].value]
+						console.log(+ inputs[6].checked);
+
+						await db.execute("INSERT INTO Invoices (invoiceNo, advertiserID, amount, vat, date, dueDate, charity) VALUES " + list,
+							[inputs[1].value, result[0].id, inputs[2].value, inputs[3].value, inputs[4].value, inputs[5].value, + inputs[6].checked]
 						);
 					}
 					else {
-						let list = setupValuesList(7, true);
+						let list = setupValuesList(8, true);
 						const invoiceNo = rowToEdit.querySelector("td[data-name=invoiceNo]").innerHTML;
 						
-						await db.execute(`UPDATE Invoices SET invoiceNo = ${list[0]}, advertiserID = ${list[1]}, amount = ${list[2]}, vat = ${list[3]}, date = ${list[4]}, dueDate = ${list[5]} WHERE invoiceNo = ${list[6]}`,
-							[inputs[1].value, result[0].id, inputs[2].value, inputs[3].value, inputs[4].value, inputs[5].value, invoiceNo]
+						await db.execute(`UPDATE Invoices SET invoiceNo = ${list[0]}, advertiserID = ${list[1]}, amount = ${list[2]}, vat = ${list[3]}, date = ${list[4]}, dueDate = ${list[5]}, charity = ${list[6]} WHERE invoiceNo = ${list[7]}`,
+							[inputs[1].value, result[0].id, inputs[2].value, inputs[3].value, inputs[4].value, inputs[5].value, + inputs[6].checked, invoiceNo]
 						);
 					}
 				} catch(error) {
+					console.log(error);
+
 					if (error.includes("UNIQUE") || error.includes("Duplicate"))
 						success = MessageStatus.Exists;
 					else if (error == "empty")
