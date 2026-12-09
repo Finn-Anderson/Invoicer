@@ -233,7 +233,7 @@ async function submitPopupData(event) {
 			}
 			else if (event.target.children[1].name == "invoice") {
 				try {
-					const result = await db.select("SELECT id FROM Advertisers WHERE name = '" + inputs[0].value + "'");
+					const result = await db.select(`SELECT id FROM Advertisers WHERE name = '${inputs[0].value}'`);
 					if (result.length == 0) throw "empty";
 
 					if (rowToEdit == null) {
@@ -254,8 +254,6 @@ async function submitPopupData(event) {
 						);
 					}
 				} catch(error) {
-					console.log(error);
-
 					if (error.includes("UNIQUE") || error.includes("Duplicate"))
 						success = MessageStatus.Exists;
 					else if (error == "empty")
@@ -266,7 +264,7 @@ async function submitPopupData(event) {
 			}
 			else {
 				try {
-					const result = await db.select("SELECT invoiceNo, amount, vat FROM Invoices WHERE invoiceNo = " + inputs[0].value);
+					const result = await db.select(`SELECT invoiceNo, amount, vat FROM Invoices WHERE invoiceNo = '${inputs[0].value}'`);
 					if (result.length == 0) throw "empty";
 
 					if (rowToEdit == null) {

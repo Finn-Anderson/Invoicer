@@ -35,12 +35,8 @@ document.getElementById("printSubmit").onclick = async () => {
 
 		const parsedData = await read(display);
 
-		if (title.value == "") {
-			message.classList.add("failure");
-			message.innerHTML = "Please add a title";
-
-			return;
-		}
+		if (title.value == "")
+			throw "Please add a title";
 
 		let list = [];
 		for (const element of ol.children)
@@ -49,12 +45,8 @@ document.getElementById("printSubmit").onclick = async () => {
 		if (parent.querySelector("input[name='Tally Total']").checked)
 			list.push(parent.querySelector("input[name='Tally Total']").name);
 		
-		if (list.length == 0) {
-			message.classList.add("failure");
-			message.innerHTML = "Please select at least one column";
-
-			return;
-		}
+		if (list.length == 0)
+			throw "Please select at least one column";
 
 		const printTable = document.createElement("table");
 		const table = document.getElementById("table").cloneNode(true);
@@ -191,6 +183,10 @@ document.getElementById("printSubmit").onclick = async () => {
 
 		window.print();
 	} catch(error) {
-		console.log(error);
+		const message = parent.parentElement.querySelector("#message");
+		message.classList.remove(...message.classList);
+		
+		message.classList.add("failure");
+		message.innerHTML = error;
 	}
 }

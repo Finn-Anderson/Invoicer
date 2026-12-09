@@ -302,7 +302,7 @@ async function displayTable(name, conditions, having) {
 					}
 				}
 				else if (key == "paid") {
-					const bPaid = value == element["amount"] + element["vat"];
+					const bPaid = value >= element["amount"] + (element["charity"] ? 0 : element["vat"]);
 					const bPartial = value > 0;
 					
 					td.title = parsedData[1] + (value != null ? value : 0);
