@@ -119,6 +119,17 @@ select:focus, input:focus, button:active, div a:active {
 	filter: drop-shadow(0 0 2px #7070da);
 }
 
+#dropTable {
+	margin-top: 36px;
+	background-color: #d55c5c;
+}
+#dropTable:hover {
+	filter: drop-shadow(0 0 2px #d55c5c);
+}
+#dropTable:active {
+	filter: drop-shadow(0 0 2px #da7070);
+}
+
 input[type="checkbox"] {
 	display: inline-block;
 	width: fit-content;
