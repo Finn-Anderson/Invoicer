@@ -42,8 +42,9 @@ document.getElementById("printSubmit").onclick = async () => {
 		for (const element of ol.children)
 			list.push(element.innerHTML);
 
-		if (parent.querySelector("input[name='Tally Total']").checked)
-			list.push(parent.querySelector("input[name='Tally Total']").name);
+		const tallyTotal = parent.querySelector("input[name='Tally Total']");
+		if (tallyTotal && tallyTotal.checked)
+			list.push(tallyTotal.name);
 		
 		if (list.length == 0)
 			throw "Please select at least one column";
