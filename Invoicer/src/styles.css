@@ -371,7 +371,8 @@ table td.tdCurrency {
 	animation: hide 0s forwards;
 }
 #tableControls #popupPrint, #tableControls #popupfilter {
-	left: 12px;
+	margin-top: 4px;
+	left: -150px;
 	right: auto;
 }
 .tableDataContainer {

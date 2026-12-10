@@ -1,6 +1,7 @@
 import { loadDB, dbTableHeaders } from "./includes/db.js";
 import { display, read } from "./includes/file.js";
 import { displayMenu } from "./popup.js";
+import { populatePrintMenu } from "./print.js";
 const { confirm, message } = window.__TAURI__.dialog
 
 const table = document.getElementById("table");
@@ -340,6 +341,8 @@ async function displayTable(name, conditions, having) {
 
 			table.appendChild(tr);
 		};
+
+		populatePrintMenu();
 	} catch(error) {
 		console.log(error);
 	}

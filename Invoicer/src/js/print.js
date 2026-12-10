@@ -3,7 +3,7 @@ import { display, read } from "./includes/file.js";
 
 const parent = document.getElementById("columns");
 const ol = document.querySelector("ol");
-setTimeout(() => {
+export function populatePrintMenu() {
 	const inputs = parent.querySelectorAll("input[type='checkbox']");
 	for (const input of inputs) {
 		if (input.name == "Tally Total")
@@ -27,10 +27,13 @@ setTimeout(() => {
 			}
 		}, false);
 	}
-}, 100);
+};
 
 document.getElementById("printSubmit").onclick = async () => {
 	try {
+		const message = parent.parentElement.querySelector("#message");
+		message.classList.remove(...message.classList);
+		
 		const title = document.getElementById("title");
 
 		const parsedData = await read(display);
@@ -185,7 +188,6 @@ document.getElementById("printSubmit").onclick = async () => {
 		window.print();
 	} catch(error) {
 		const message = parent.parentElement.querySelector("#message");
-		message.classList.remove(...message.classList);
 		
 		message.classList.add("failure");
 		message.innerHTML = error;
